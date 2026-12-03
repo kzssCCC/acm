@@ -1,0 +1,23 @@
+[
+	{
+		"correct_answers":
+		[
+			"2"
+		],
+		"test": "11 2\no.o...o.o.o\n"
+	},
+	{
+		"correct_answers":
+		[
+			"4"
+		],
+		"test": "8 3\nooo.oooo\n"
+	},
+	{
+		"correct_answers":
+		[
+			"14"
+		],
+		"test": "40 5\n.oooo.o..o...oo.oo..o.oo.oo..o..o..o.oo.\n"
+	}
+]

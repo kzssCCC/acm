@@ -1,0 +1,16 @@
+[
+	{
+		"correct_answers":
+		[
+			"Alpha Bravo Charlie"
+		],
+		"test": "3\nABC\n"
+	},
+	{
+		"correct_answers":
+		[
+			"Charlie Charlie Alpha Bravo Alpha Charlie"
+		],
+		"test": "6\nCCABAC\n"
+	}
+]
