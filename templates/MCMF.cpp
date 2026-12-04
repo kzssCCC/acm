@@ -86,8 +86,10 @@ struct MCMF{
                 mf -= f;
                 ed.cap -= f;
                 adj[v][ed.rev].cap += f;
+                if (mf==0) break;
             }
         }
+        vis[u] = false;
         return sum;
     }
 
