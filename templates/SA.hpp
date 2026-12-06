@@ -1,5 +1,7 @@
 //author:kzssCCC
 
+#pragma once
+
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
@@ -126,29 +128,3 @@ struct SA{
 		return query(min(rk[l],rk[r])+1,max(rk[l],rk[r]));
 	}
 };
-
-void solve(){
-    vector<int> a = {0,1,2,1,2,1};
-    int n = a.size()-1;
-    SA s(n,a);
-
-    for (int i=1;i<=n;i++) cout << s.sa[i] << " \n"[i==n];
-    for (int i=1;i<=n;i++) cout << s.rk[i] << " \n"[i==n];
-    for (int i=1;i<=n;i++) cout << s.height[i] << " \n"[i==n];
-    cout << s.lcp(1,3) << ' ' << s.lcp(1,2) << ' ' << s.lcp(2,4) << ' ' << s.lcp(3,5) << ' ' << s.lcp(4,4) << '\n';
-	// 5 3 1 4 2
-	// 3 5 2 4 1
-	// 0 1 3 0 2
-	// 3 0 2 1 2
-}
-
-int main(){
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int t = 1;
-    cin >> t;
-    while (t--) solve();
-
-    return 0;
-}

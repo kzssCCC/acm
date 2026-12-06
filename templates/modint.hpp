@@ -1,5 +1,7 @@
 //author:kzssCCC
 
+#pragma once
+
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
@@ -51,19 +53,3 @@ struct modint {
     friend std::ostream& operator<<(std::ostream& os, const modint& m) { return os << m.val; }
     friend std::istream& operator>>(std::istream& is, modint& m) { long long v; is >> v; m = modint(v); return is; }
 };
-using Z = modint<998244353>;
-
-void solve(){
-  	cout << Z(3).qpow(720) << '\n';
-}
-
-int main(){
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int t = 1;
-    cin >> t;
-    while (t--) solve();
-
-    return 0;
-}

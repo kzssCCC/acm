@@ -1,5 +1,7 @@
 //author:kzssCCC
 
+#pragma once
+
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
@@ -108,21 +110,3 @@ struct MCMF{
         }
     }
 };
-
-void solve(){
-    MCMF g(4,1,4);
-    g.add(1,2,1,0), g.add(2,3,1,-2), g.add(3,4,1,0), g.add(1,3,1,1), g.add(2,4,1,2);
-    g.work();
-    assert(g.mxf==2), assert(g.C==3);
-}
-
-int main(){
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int t = 1;
-    cin >> t;
-    while (t--) solve();
-
-    return 0;
-}

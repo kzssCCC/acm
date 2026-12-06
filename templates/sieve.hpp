@@ -1,5 +1,7 @@
 //author:kzssCCC
 
+#pragma once
+
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
@@ -80,18 +82,3 @@ public:
 		return res;
 	}
 };
-
-void solve(){
-  	sieve se(1e6);  
-}
-
-int main(){
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int t = 1;
-    cin >> t;
-    while (t--) solve();
-
-    return 0;
-}
