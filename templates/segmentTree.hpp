@@ -6,13 +6,13 @@
 using namespace std;
 using ll = long long;
 
-struct segmentTree{ 
-	struct node{
-    	int sum;
-    	node(int sum=0):sum(sum){}
-    	node operator+(const node& o)const{return {sum+o.sum};}
-	};
+struct node{
+    int sum;
+    node(int sum=0):sum(sum){}
+    node operator+(const node& o)const{return {sum+o.sum};}
+};
 
+struct segmentTree{ 
     int n;
     vector<node> seg;
 
