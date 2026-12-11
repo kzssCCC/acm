@@ -6,18 +6,8 @@
 using namespace std;
 using ll = long long;
 
+template<class node, class tag>
 struct lazySegmentTree{
-	struct node{
-    	int sum;
-    	node(int sum=0):sum(sum){}
-    	node operator+(const node& o)const{return {sum+o.sum};};
-	};
-
-	struct tag{
-		int val;
-		tag(int val=0):val(val){}    
-	};
-
     int n;
     vector<node> seg;
     vector<tag> lazy;
