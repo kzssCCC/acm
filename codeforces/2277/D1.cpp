@@ -53,43 +53,36 @@ struct modint {
 };
 using Z = modint<998244353>;
 
+const ll INF = 9e18;
+
+ll C(int k){
+    return (1ll<<k)-2;
+}
+
+ll G(ll n){
+    if (n==0) return 0;
+    ll res = INF;
+    int lim = 63-__builtin_clzll(n+2);
+    {
+        int k = lim;
+        if (k>=2) res = min(res,k+1+G(n-C(k)));
+    }
+    {
+        int k = lim+1;
+        if (k>=2) res = min(res,k+1+C(k)-n);    
+    }
+    return res;
+}
+
 void solve(){
     ll l,r;
     cin >> l >> r;
-    
-    auto cal = [&](ll n){
-    	ll res = 0;
-
-    	return res;
-    };
-
-    auto f = [&](ll n)->Z{
-    	if (n==0) return 0;
-    	int B = 63-__builtin_clzll(n);
-    	Z res = 0;
-    	for (int i=B;i>=0;i--){
-    		if (n>>i&1^1) continue;
-    		ll p1 = 0, p2 = i+1;
-    		for (int j=i;j>=0;j--){
-    			if (n>>j&1) p1 += 4+j;
-    			else p2 += 1ll<<j;
-    		}
-    		if (p2<p1){
-    			res += p2;
-    			break;
-    		}
-    		else{
-    			res += i+4;
-    		}
-    	}
-    	return res;
-    };
-
     Z res = 0;
     for (ll x=l;x<=r;x++){
-    	res += f(x);
+        if (x==1) res += 1;
+        else if (x>=2) res += G(x-1)-1; 
     }
-    cout << res << "\n"; 
+    cout << res << '\n';
 }
 
 int main(){
