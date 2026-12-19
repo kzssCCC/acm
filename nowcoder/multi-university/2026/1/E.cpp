@@ -1,0 +1,35 @@
+//author:kzssCCC
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+
+void solve(){
+    int n;
+    cin >> n;
+
+    vector<int> p(n+1);
+    vector<ll> pre(n+1);
+    for (int i=1;i<=n;i++){
+        cin >> p[i];
+        pre[i] = pre[i-1]+p[i];
+    }
+
+    ll res = 0;
+    for (int i=1;i<=n;i++){
+        res += (ll)p[i]*(i-1)-pre[i-1];
+    }
+    cout << res << '\n';
+}
+
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t = 1;
+    cin >> t;
+    while (t--) solve();
+
+    return 0;
+}
