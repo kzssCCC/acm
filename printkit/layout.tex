@@ -1,0 +1,26 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=13mm,top=18mm,headheight=14pt,headsep=4mm]{geometry}
+\usepackage{xeCJK,amsmath,amssymb,graphicx,booktabs,longtable,array,calc,multirow}
+\usepackage{fvextra,upquote,fancyhdr,lastpage,hyperref,xurl,etoolbox}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setmonofont{DejaVu Sans Mono}
+\hypersetup{hidelinks}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{\begingroup
+\setbox0=\hbox{#1}\ifdim\wd0>\linewidth\resizebox{\linewidth}{!}{#1}\else#1\fi\endgroup}
+\usepackage[export]{adjustbox}
+\setkeys{Gin}{max width=\linewidth,max height=.85\textheight,keepaspectratio}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true,fontsize=\small,tabsize=4}
+\AtBeginEnvironment{verbatim}{\setlength{\topsep}{2pt}}
+\usepackage{float}
+\floatplacement{figure}{H}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small HEADER · 第 \thepage/\pageref*{LastPage} 页}
+\begin{document}
+BODY
+\end{document}

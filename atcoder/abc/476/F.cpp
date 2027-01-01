@@ -15,8 +15,8 @@ void solve(){
  	for (int i=1;i<=n;i++){
  		cin >> b[i];
  	}
- 	map<int,vector<pair<int,int>>> mp1,mp2;
- 	map<int,vector<ll>> pre1,pre2; 
+ 	unordered_map<int,vector<pair<int,int>>> mp1,mp2;
+ 	unordered_map<int,vector<ll>> pre1,pre2; 
  	for (int i=1;i<=n;i++){
  		for (int j=1;j<=n;j++){
  			mp1[i+j].push_back({i,j});
@@ -43,36 +43,35 @@ void solve(){
  		}
  		pre2[p] = pre;
  	}
- 	auto cal = [&](int x1,int y1,int x2,int y2,int op){
- 		int p = x1-y1;
- 		assert(x1-y1==x2-y2);
- 		assert(x1<x2);
- 		auto& pre = op==1?pre1[p]:pre2[p];
- 		auto& mp = op==1?mp1[p]:mp2[p];
- 		pair<int,int> pr1 = {x1,y1};
- 		pair<int,int> pr2 = {x2,y2};
- 		int p1 = lower_bound(mp.begin(),mp.end(),pr1)-mp.begin();
- 		int p2 = lower_bound(mp.begin(),mp.end(),pr2)-mp.begin();
- 		assert(p1<pre.size());
- 		assert(p2<pre.size());
- 		return pre[p2]-pre[p1];
- 	};
+    auto cal = [&](int x,int y,int op,int t){
+        int p = op==1?x+y:x-y;
+        auto& mp = op==1?mp1[p]:mp2[p];
+        auto& pre = op==1?pre1[p]:pre2[p];
+        pair<int,int> pr = {x,y};
+        int pos = lower_bound(mp.begin()+1,mp.end(),pr)-mp.begin();
+        assert(pos<mp.size() && pos<pre.size());
+        if (t==1) return pre[pos];
+        else return pre.back()-pre[pos-1];
+    };
  	vector<vector<ll>> L(n+2,vector<ll>(n+2));
  	auto R = L;
  	auto U = L;
  	auto D = L;
  	for (int i=1;i<=n;i++){
  		for (int j=n;j>=1;j--){
- 			R[i][j] = R[i][j+1]+cal(0,i+j,i,j,1)+cal(i,j,n,n-(i-j),2);
+            R[i][j] = R[i][j+1]+cal(i,j,1,1)+cal(i,j,2,2)-a[i]*b[j]%M;
  		}
  		for (int j=1;j<=n;j++){
- 			L[i][j] = L[i][j-1]+cal(i,j,n,i+j-n,1)+cal(0,j-i,i,j,2);
+            L[i][j] = L[i][j-1]+cal(i,j,1,2)+cal(i,j,2,1)-a[i]*b[j]%M;
  		}
  	}
  	for (int j=1;j<=n;j++){
  		for (int i=1;i<=n;i++){
-
+            U[i][j] = U[i-1][j]+cal(i,j,1,1)+cal(i,j,2,1)-a[i]*b[j]%M;
  		}
+        for (int i=n;i>=1;i--){
+            D[i][j] = D[i+1][j]+cal(i,j,1,2)+cal(i,j,2,2)-a[i]*b[j]%M;
+        }
  	}
  	ll res = 0;
  	vector<vector<ll>> f(n+1,vector<ll>(n+1));
@@ -85,9 +84,13 @@ void solve(){
  	res ^= f[1][1];
  	for (int i=1;i<=n;i++){
  		for (int j=1;j<=n;j++){
-
+            if (i==1 && j==1) continue;
+            if (j!=1) f[i][j] = f[i][j-1]-R[i][j]+L[i][j-1];
+            else f[i][j] = f[i-1][j]-D[i][j]+U[i-1][j];
+            res ^= f[i][j]+(ll)(i-1)*n+j-1; 
  		}
  	}
+    cout << res << '\n';
 }
 
 int main(){
